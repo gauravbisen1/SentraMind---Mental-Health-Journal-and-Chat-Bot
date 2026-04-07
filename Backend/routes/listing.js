@@ -40,7 +40,7 @@ router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
     const newData = new Data({
         text: req.body.texttt,
         sentiment: req.body.sentiment,
-        user: req.user.username,    //use logged-in username 
+        user: req.user.username,    // use logged-in username
         owner: req.user._id          // enforce logged-in user as owner
     });
     if (!newData) {
