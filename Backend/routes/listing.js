@@ -38,7 +38,7 @@ router.get("/:id", wrapAsync(async (req, res) => {
 //create route
 router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
     const newData = new Data({
-        text: req.body.text,
+        text: req.body.texttt,
         sentiment: req.body.sentiment,
         user: req.user.username,    //use logged-in username 
         owner: req.user._id          // enforce logged-in user as owner
@@ -51,7 +51,7 @@ router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
         res.json({ newData });
     } catch (err) {
         console.log(err);
-        res.status(500).json({ error: "something went wrong" });
+        res.status(500).json({ error: "something went wrong", err });
     }
 }));
 
