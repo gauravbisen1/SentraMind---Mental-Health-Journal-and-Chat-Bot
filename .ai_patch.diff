@@ -1,0 +1,21 @@
+diff --git a/Backend/routes/listing.js b/Backend/routes/listing.js
+--- a/Backend/routes/listing.js
++++ b/Backend/routes/listing.js
+@@ -29,7 +29,7 @@ router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
+     const newData = new Data({
+         text: req.body.texttt,
+         sentiment: req.body.sentiment,
+-        user: req.user.username,    //use logged-in username 
++        user: req.user.username,    //use logged-in username
+         owner: req.user._id          // enforce logged-in user as owner
+     });
+     if (!newData) {
+@@ -109,7 +109,7 @@ router.put("/:id", isLoggedIn, wrapAsync(async (req, res) => {
+     let { id } = req.params;
+     try {
+         const data = await Data.findById(id);
+-        if (!data) {
++        if (!data) {
+             return res.status(404).json({ error: "Data not found" });
+         }
+         // only owner or admin can edit
