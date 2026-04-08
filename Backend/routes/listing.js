@@ -40,9 +40,13 @@ router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
     const newData = new Data({
         text: req.body.text,
         sentiment: req.body.sentiment,
-        user: req.user.username,    //use logged-in username 
+        user: req.user?.username,    //use logged-in username safely
         owner: req.user._id          // enforce logged-in user as owner
     });
+
+    if (!req.user) {
+        return res.status(401).json({ message: "User not authenticated" });
+    }
 
     // intention errorrr
     if (req.body.text === "runtime") {
