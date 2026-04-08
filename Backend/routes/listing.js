@@ -38,11 +38,18 @@ router.get("/:id", wrapAsync(async (req, res) => {
 //create route
 router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
     const newData = new Data({
-        text: req.body.texttt,
+        text: req.body.text,
         sentiment: req.body.sentiment,
         user: req.user.username,    //use logged-in username 
         owner: req.user._id          // enforce logged-in user as owner
     });
+
+    // intention errorrr
+    if (req.body.text === "runtime") {
+        const x = undefined;
+        x.someFunction(); //  TypeError
+    }
+
     if (!newData) {
         res.status(400).json({ error: "missing required data" });
     }
@@ -50,8 +57,17 @@ router.post("/", isLoggedIn, wrapAsync(async (req, res, next) => {
         await newData.save();
         res.json({ newData });
     } catch (err) {
-        console.log(err);
-        res.status(500).json({ error: "something went wrong", err });
+        console.error("ERROR_LOG:", {
+            message: err.message,
+            stack: err.stack,
+            body: req.body,
+            user: req.user?.username
+        });
+
+        res.status(500).json({
+            error: err.message,
+            type: err.name
+        });
     }
 }));
 
@@ -88,7 +104,7 @@ router.put("/:id", isLoggedIn, wrapAsync(async (req, res) => {
         if (!updatedData) {
             return res.status(404).json({ error: "Data not found" });
         }
-        
+
         res.json(updatedData);
     } catch (err) {
         console.log(err);
@@ -115,7 +131,7 @@ router.delete("/:id", isLoggedIn, wrapAsync(async (req, res) => {
         if (!deletedData) {
             res.status(404).json({ error: " Data could Not be Deleted!" });
         }
-        
+
         res.status(200).json({ success: "Data deleted successfully!" });
     } catch (err) {
         console.log(err);

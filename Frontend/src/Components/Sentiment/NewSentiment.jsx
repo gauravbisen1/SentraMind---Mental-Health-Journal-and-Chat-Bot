@@ -41,7 +41,7 @@ const NewSentiment = ({ onClose, onSaved }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`${BASE_URL}/sentra/`, form, {
+      await axios.post(`${BASE_URL}/sentra/`, {
         text: form.text,
         sentiment: form.sentiment,
         date: form.date
